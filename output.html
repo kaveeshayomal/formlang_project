@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jobApplication</title>
+</head>
+<body>
+<form name="jobApplication" onsubmit="return validateForm()">
+  <fieldset><legend>personal</legend>
+  <label>fullName: <input type="text" name="fullName" required></label><br>
+  <label>age: <input type="number" name="age" min="12" max="99"></label><br>
+  <label>Email: <input type="email" name="Email" required></label><br>
+  <label>dob: <input type="date" name="dob"></label><br>
+  </fieldset>
+  <fieldset><legend>credentials</legend>
+  <label>resume: <input type="file" name="resume"></label><br>
+  <label>profilePicture: <input type="file" name="profilePicture"></label><br>
+  <label>Password: <input type="password" name="Password" required></label><br>
+  <label>confirmPassword: <input type="password" name="confirmPassword"></label><br>
+  </fieldset>
+  <fieldset><legend>description</legend>
+  <label>disc: <textarea name="disc" cols="60" rows="10"></textarea></label><br>
+  </fieldset>
+  <fieldset><legend>preferences</legend>
+  <label>Male: <input type="radio" name="gender" value="Male" required></label><br>
+  <label>Female: <input type="radio" name="gender" value="Female" required></label><br>
+  <label>colors: <select name="colors" required>
+    <option value="Red">Red</option>
+    <option value="Green">Green</option>
+    <option value="Blue">Blue</option>
+  </select></label><br>
+  <label>newsletter: <input type="checkbox" name="newsletter"></label><br>
+  </fieldset>
+  <button type="submit">Submit</button>
+</form>
+<script>
+function validateForm() {
+  var value = parseInt(document.forms['jobApplication']['age'].value);
+  if (isNaN(value) || value < 18) {
+    alert('Age must be higher than 18');
+    return false;
+  }
+  var field1 = document.forms['jobApplication']['Password'].value;
+  var field2 = document.forms['jobApplication']['confirmPassword'].value;
+  if (field1 != field2) {
+    alert('Check Password again!');
+    return false;
+  }
+  return true;
+}
+</script>
+</body>
+</html>

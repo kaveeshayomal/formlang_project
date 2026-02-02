@@ -1,0 +1,31 @@
+form jobApplication {
+    meta version = "1.0";
+
+    section personal {
+        field fullName: text required;
+        field age: number min=12 max=99;
+        field Email: email required;
+        field dob: date;
+    }
+
+    section credentials {
+        field resume: file;
+        field profilePicture: file;
+        field Password: password required;
+        field confirmPassword: password;
+    }
+
+    section description {
+        field disc: textarea(60, 10);
+    }
+
+    section preferences {
+        field gender: radio ["Male", "Female"] required;
+        field colors: dropdown ["Red", "Green", "Blue"] required;
+        field newsletter: checkbox ;
+    }
+    validate {
+        if age < 18 error "Age must be higher than 18";
+        if Password != confirmPassword error "Check Password again!";
+    }
+}
